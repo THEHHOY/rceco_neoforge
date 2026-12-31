@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "rceco:block/printer" },
+    "facing=east":  { "model": "rceco:block/printer", "y": 90 },
+    "facing=south": { "model": "rceco:block/printer", "y": 180 },
+    "facing=west":  { "model": "rceco:block/printer", "y": 270 }
+  }
+}
