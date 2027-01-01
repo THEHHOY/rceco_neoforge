@@ -167,7 +167,7 @@ public class MoneyPrinterBlockEntity extends BlockEntity implements Container, W
                 }
             } else if (currentOut.isEmpty()) {
                 ItemStack newStack = new ItemStack(out,1);
-                //newStack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+                newStack.set(ModComponents.COORDINATES.get(), this.getBlockPos());
 
 
                 items.set(1,newStack);

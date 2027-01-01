@@ -3,6 +3,7 @@ package io.github.hhoy.rceco.item;
 import io.github.hhoy.rceco.block.ModBlocks;
 import io.github.hhoy.rceco.component.CoordinateComponent;
 import io.github.hhoy.rceco.component.ModComponents;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.PatchedDataComponentMap;
@@ -33,20 +34,14 @@ public class MagnifyingGlass extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack itemStack = player.getItemInHand(hand);
 
-        if (hand == InteractionHand.OFF_HAND) {
+        if (hand == InteractionHand.OFF_HAND && !level.isClientSide()) {
             ItemStack mainHand = player.getMainHandItem();
             if (mainHand.getItem() instanceof Money money) {
-                DataComponentMap cmap = money.components();
-
-                CustomData c = cmap.get(DataComponents.CUSTOM_DATA);
-                if (c!=null) {
-                    String x = String.valueOf(c.copyTag().getInt("x")) + ", ";
-                    String y = c.copyTag().getInt("y") + ", ";
-                    String z = String.valueOf(c.copyTag().getInt("z"));
-
-                    player.sendSystemMessage(Component.literal("Coordinates: " + x + y + z));
+                if (mainHand.has(ModComponents.COORDINATES.get())) {
+                    BlockPos pos = mainHand.get(ModComponents.COORDINATES.get());
+                    assert pos != null;
+                    player.sendSystemMessage(Component.literal("The printer of this money was at: " + pos.toShortString()));
                 }
-
             }
         }
 

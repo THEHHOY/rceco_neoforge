@@ -7,7 +7,7 @@ forgedatadev
 --assetIndex
 17
 --assetsDir
-"C:\\Users\\820 G4\\.gradle\\caches\\neoformruntime\\assets"
+/home/hhoy/.gradle/caches/neoformruntime/assets
 --gameDir
 .
 --fml.fmlVersion
@@ -24,6 +24,6 @@ forgedatadev
 rceco
 --all
 --output
-"C:\\Users\\820 G4\\Documents\\.CODING\\JAVA\\Minecraft\\rceco_neoforge\\src\\generated\\resources"
+/home/hhoy/Projects/Java/Mods/src/generated/resources
 --existing
-"C:\\Users\\820 G4\\Documents\\.CODING\\JAVA\\Minecraft\\rceco_neoforge\\src\\main\\resources"
+/home/hhoy/Projects/Java/Mods/src/main/resources

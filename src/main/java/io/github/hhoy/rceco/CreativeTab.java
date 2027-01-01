@@ -26,6 +26,7 @@ public class CreativeTab {
                 output.accept(ModItems.TEN_BILL.get());
                 output.accept(ModItems.TWENTY_BILL.get());
                 output.accept(ModItems.FIFTY_BILL.get());
+                output.accept(ModItems.WALLET.get());
             })
             .build()
     );
